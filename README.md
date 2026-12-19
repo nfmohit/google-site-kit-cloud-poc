@@ -30,7 +30,7 @@ To try the MCP server with Claude Code, run `claude mcp add --transport http sit
 2. Create a Cloud Storage bucket for the site list, and give the Cloud Run service account the Storage Object Admin role on it. Then deploy from the repository root:
 
    ```bash
-   gcloud run deploy sk-cloud --source app --region europe-west1 --allow-unauthenticated --min-instances 1 --max-instances 1 --set-env-vars GOOGLE_CLIENT_ID=<client ID>,SESSION_SECRET=$(openssl rand -hex 32),REGISTRY_FILE=/data/registry.json --execution-environment gen2 --add-volume name=registry,type=cloud-storage,bucket=<bucket> --add-volume-mount volume=registry,mount-path=/data
+   gcloud run deploy sk-cloud --source app --region europe-west1 --allow-unauthenticated --max-instances 1 --set-env-vars GOOGLE_CLIENT_ID=<client ID>,SESSION_SECRET=$(openssl rand -hex 32),REGISTRY_FILE=/data/registry.json --execution-environment gen2 --add-volume name=registry,type=cloud-storage,bucket=<bucket> --add-volume-mount volume=registry,mount-path=/data
    ```
 
 3. Optional, for a cleaner URL: add Firebase to the project and release its default Hosting site with a single rewrite of `**` to the `sk-cloud` Cloud Run service. The app is then also at `https://<project ID>.web.app`.
