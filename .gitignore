@@ -1,0 +1,5 @@
+app/sites.json
+app/data/
+node_modules/
+*.zip
+NOTES.md
