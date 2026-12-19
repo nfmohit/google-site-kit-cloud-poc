@@ -1,0 +1,11 @@
+{
+	"name": "sk-cloud-poc",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"start": "node server.mjs"
+	},
+	"engines": {
+		"node": ">=22"
+	}
+}
