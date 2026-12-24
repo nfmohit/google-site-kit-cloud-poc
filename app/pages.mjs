@@ -165,8 +165,8 @@ const PAGE_STYLES = `
 }
 .googlesitekit-plugin .skc-platform { background: #fff; border: 2px solid transparent; border-radius: 16px; display: flex; flex-direction: column; gap: 4px; padding: 20px; position: relative; }
 .googlesitekit-plugin .skc-platform--selected { border-color: #3c7251; }
-.googlesitekit-plugin .skc-platform--soon .skc-platform__tile, .googlesitekit-plugin .skc-platform--soon .skc-platform__name, .googlesitekit-plugin .skc-platform--soon .skc-platform__description { opacity: 0.5; }
-.googlesitekit-plugin .skc-platform__tile { align-items: center; border-radius: 12px; color: #fff; display: flex; font-family: "Google Sans Display", "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 500; height: 44px; justify-content: center; margin-bottom: 12px; width: 44px; }
+.googlesitekit-plugin .skc-platform--soon .skc-platform__logo, .googlesitekit-plugin .skc-platform--soon .skc-platform__name, .googlesitekit-plugin .skc-platform--soon .skc-platform__description { opacity: 0.5; }
+.googlesitekit-plugin .skc-platform__logo { display: block; height: 40px; margin-bottom: 16px; width: 40px; }
 .googlesitekit-plugin .skc-platform__name { color: #161b18; font-size: 16px; font-weight: 500; }
 .googlesitekit-plugin .skc-platform__description { color: #6c726e; font-size: 14px; }
 .googlesitekit-plugin .skc-platform .googlesitekit-badge { position: absolute; right: 16px; top: 16px; }
@@ -693,21 +693,25 @@ ${ sites.length ? STATS_SCRIPT : '' }`,
 	} );
 }
 
-// Platforms a site can connect from. Only WordPress works today.
+// Platforms a site can connect from. Only WordPress works today. The logos are from Simple Icons
+// (CC0-1.0), in each platform's brand color.
 const PLATFORMS = [
-	{ name: 'WordPress', initial: 'W', color: '#3c7251', description: 'With the Site Kit plugin', available: true },
-	{ name: 'Blogger', initial: 'B', color: '#ff5722', description: 'A connector for blogs' },
-	{ name: 'Shopify', initial: 'S', color: '#5e8e3e', description: 'An app for Shopify stores' },
-	{ name: 'Webflow', initial: 'W', color: '#1967d2', description: 'An app for Webflow sites' },
-	{ name: 'Next.js', initial: 'N', color: '#161b18', description: 'A package for Next.js sites' },
-	{ name: 'Astro', initial: 'A', color: '#8e24aa', description: 'An integration for Astro sites' },
-];
+	{ name: 'WordPress', logo: 'wordpress', description: 'With the Site Kit plugin', available: true },
+	{ name: 'Blogger', logo: 'blogger', description: 'A connector for blogs' },
+	{ name: 'Shopify', logo: 'shopify', description: 'An app for Shopify stores' },
+	{ name: 'Webflow', logo: 'webflow', description: 'An app for Webflow sites' },
+	{ name: 'Next.js', logo: 'nextjs', description: 'A package for Next.js sites' },
+	{ name: 'Astro', logo: 'astro', description: 'An integration for Astro sites' },
+].map( ( platform ) => ( {
+	...platform,
+	logo: readSVG( `../platforms/${ platform.logo }`, 'skc-platform__logo' ),
+} ) );
 
-function renderPlatform( { name, initial, color, description, available } ) {
+function renderPlatform( { name, logo, description, available } ) {
 	return `<div class="skc-platform ${ available ? 'skc-platform--selected' : 'skc-platform--soon' }" role="listitem"${
 		available ? '' : ' aria-disabled="true"'
 	}>
-<span class="skc-platform__tile" style="background: ${ color }" aria-hidden="true">${ initial }</span>
+${ logo }
 <span class="skc-platform__name">${ name }</span>
 <span class="skc-platform__description">${ description }</span>
 ${
