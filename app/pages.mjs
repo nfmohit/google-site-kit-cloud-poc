@@ -696,9 +696,9 @@ ${ sites.length ? STATS_SCRIPT : '' }`,
 // Platforms a site can connect from. Only WordPress works today.
 const PLATFORMS = [
 	{ name: 'WordPress', initial: 'W', color: '#3c7251', description: 'With the Site Kit plugin', available: true },
+	{ name: 'Blogger', initial: 'B', color: '#ff5722', description: 'A connector for blogs' },
 	{ name: 'Shopify', initial: 'S', color: '#5e8e3e', description: 'An app for Shopify stores' },
 	{ name: 'Webflow', initial: 'W', color: '#1967d2', description: 'An app for Webflow sites' },
-	{ name: 'Wix', initial: 'W', color: '#b8590d', description: 'An app for Wix sites' },
 	{ name: 'Next.js', initial: 'N', color: '#161b18', description: 'A package for Next.js sites' },
 	{ name: 'Astro', initial: 'A', color: '#8e24aa', description: 'An integration for Astro sites' },
 ];
